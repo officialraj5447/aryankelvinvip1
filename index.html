@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ARYAN BOSS — Official Community</title>
-<meta name="description" content="Join ARYAN BOSS Official Telegram Community.">
+<title>ARYAN BOSS | Official Telegram</title>
+<meta name="description" content="Join ARYAN BOSS Official Telegram Community">
 
-<!-- META PIXEL CODE -->
+<!-- META PIXEL: EXISTING PIXEL ID -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -32,10 +32,9 @@ fbq('track', 'PageView');
 
 <noscript>
 <img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1469450068713094&ev=PageView&noscript=1"
-/>
+src="https://www.facebook.com/tr?id=1469450068713094&ev=PageView&noscript=1"/>
 </noscript>
-<!-- END META PIXEL CODE -->
+<!-- END META PIXEL -->
 
 <style>
 * {
@@ -46,167 +45,265 @@ src="https://www.facebook.com/tr?id=1469450068713094&ev=PageView&noscript=1"
 
 body {
   min-height: 100vh;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    #241020 0%,
-    #0c0711 55%,
-    #08060d 100%
-  );
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  background: #f7f6f2;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  color: #292344;
 }
 
-.container {
+.card {
   width: 100%;
-  max-width: 560px;
-  margin: auto;
-  padding: 35px 20px 25px;
+  max-width: 590px;
+  background: #fff;
+  border-radius: 58px;
+  padding: 42px 35px 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 25px 55px rgba(35, 30, 60, 0.10);
 }
 
-.logo {
-  width: 140px;
-  height: 140px;
-  margin: 0 auto 30px;
-  border-radius: 50%;
-  border: 4px solid #e83269;
-  box-shadow: 0 0 30px #ed286855;
-  background: radial-gradient(circle, #302044, #100b18);
+/* PROFILE IMAGE RINGS */
+.profile-area {
+  width: 330px;
+  height: 330px;
+  max-width: 100%;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 23px;
-  font-weight: 900;
-  color: #ffd5e4;
+  margin-bottom: 28px;
 }
 
-h1 {
-  font-family: Georgia, serif;
-  font-size: 31px;
-  margin-bottom: 20px;
-  letter-spacing: -1px;
-}
-
-.verified {
-  color: #aaa0b2;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 35px;
-}
-
-.heading {
-  font-size: 19px;
-  font-weight: bold;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.description {
-  color: #c4bdca;
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 40px;
-}
-
-.highlight {
-  color: #ff829f;
-  font-weight: bold;
-  font-style: italic;
-}
-
-.join-btn {
-  display: block;
+.outer-ring {
+  position: absolute;
   width: 100%;
-  padding: 24px 12px;
-  border-radius: 60px;
+  height: 100%;
+  border: 2px dashed #d7c9f5;
+  border-radius: 50%;
+}
+
+.middle-ring {
+  position: absolute;
+  width: 87%;
+  height: 87%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #c5e9e4,
+    #e6d7ff,
+    #f3d9d2,
+    #c5e9e4
+  );
+  padding: 10px;
+}
+
+.inner-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 4px solid white;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  right: 3px;
+  top: 37%;
+  box-shadow: 0 0 12px #8b5cf6;
+}
+
+.verified-check {
+  position: absolute;
+  width: 61px;
+  height: 61px;
+  right: 36px;
+  bottom: 43px;
+  border-radius: 50%;
+  background: #8050e8;
+  border: 6px solid white;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px #8050e855;
+}
+
+/* NAME */
+.name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 0;
+}
+
+.flame {
+  font-size: 43px;
+  line-height: 1;
+  filter: saturate(.8);
+}
+
+.name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 7vw, 57px);
+  font-weight: 900;
+  color: #30245d;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.underline {
+  width: 105px;
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #f6c6ce,
+    #c8b2f5,
+    #aee7dc
+  );
+  margin: 25px auto 32px;
+}
+
+/* TELEGRAM BUTTON */
+.telegram-btn {
+  width: 100%;
+  min-height: 128px;
+  border-radius: 36px;
   background: linear-gradient(
     110deg,
-    #ff829e,
-    #ed1253,
-    #b90043
+    #7450e9,
+    #9654ef
   );
-  color: white;
+  box-shadow: 0 20px 30px rgba(115, 75, 220, .30);
+  color: #fff;
   text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-  box-shadow:
-    0 0 35px #ff285c88,
-    0 0 65px #ff9a1d44;
-  transition: .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 33px;
+  font-weight: 800;
+  transition: transform .2s ease;
 }
 
-.join-btn:active {
+.telegram-btn:active {
   transform: scale(.97);
 }
 
-.status {
-  margin: 18px 0 30px;
-  color: #b9a0aa;
-  font-size: 12px;
-  letter-spacing: 2px;
+.plane {
+  font-size: 39px;
+  transform: rotate(-15deg);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+.footer {
+  margin-top: 44px;
+  color: #88858d;
+  font-size: 19px;
+  letter-spacing: 3px;
+  text-align: center;
+  font-weight: 500;
 }
 
-.stat {
-  background: #ffffff0b;
-  border: 1px solid #71304a55;
-  border-radius: 17px;
-  padding: 17px 5px;
-  box-shadow: 0 5px 20px #0005;
+.footer strong {
+  font-weight: 800;
+  border-bottom: 2px solid #88858d;
+  padding-bottom: 3px;
 }
 
-.stat strong {
-  display: block;
-  font-size: 22px;
-}
+@media(max-width:480px) {
+  body {
+    padding: 25px 14px;
+  }
 
-.stat span {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #aaa0ad;
-  margin-top: 5px;
-}
+  .card {
+    padding: 32px 23px 48px;
+    border-radius: 42px;
+  }
 
-footer {
-  margin-top: 55px;
-  color: #827987;
-  font-size: 12px;
-  line-height: 2;
-}
+  .profile-area {
+    width: 290px;
+    height: 290px;
+    margin-bottom: 24px;
+  }
 
-footer a {
-  color: #aaa0ad;
-  text-decoration: none;
-  margin: 0 10px;
-}
-
-.disclaimer {
-  margin-top: 15px;
-}
-
-.copyright {
-  margin-top: 18px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-@media(max-width:380px) {
-  h1 {
+  .verified-check {
+    width: 55px;
+    height: 55px;
+    right: 27px;
+    bottom: 37px;
     font-size: 26px;
   }
 
-  .stats {
-    gap: 6px;
+  .flame {
+    font-size: 34px;
   }
 
-  .stat strong {
-    font-size: 19px;
+  .name {
+    font-size: clamp(29px, 8vw, 42px);
+  }
+
+  .name-row {
+    gap: 10px;
+  }
+
+  .underline {
+    margin: 22px auto 29px;
+  }
+
+  .telegram-btn {
+    min-height: 105px;
+    border-radius: 30px;
+    font-size: 25px;
+    gap: 15px;
+  }
+
+  .plane {
+    font-size: 31px;
+  }
+
+  .footer {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 38px;
+  }
+}
+
+@media(max-width:350px) {
+  .profile-area {
+    width: 245px;
+    height: 245px;
+  }
+
+  .name {
+    font-size: 27px;
+  }
+
+  .flame {
+    font-size: 27px;
+  }
+
+  .telegram-btn {
+    font-size: 21px;
   }
 }
 </style>
@@ -214,123 +311,88 @@ footer a {
 
 <body>
 
-<main class="container">
+<main class="card">
 
-  <div class="logo">
-    Shree<br>Win
+  <div class="profile-area">
+
+    <div class="outer-ring"></div>
+
+    <div class="middle-ring">
+      <div class="inner-ring">
+        <img
+          src="aryan-profile.jpg"
+          alt="Aryan Boss Profile"
+          class="profile-img"
+        >
+      </div>
+    </div>
+
+    <div class="orbit-dot"></div>
+
+    <div class="verified-check">✓</div>
+
   </div>
 
-  <h1>ARYAN BOSS</h1>
-
-  <div class="verified">
-    ● VERIFIED CHANNEL
+  <div class="name-row">
+    <span class="flame">🔥</span>
+    <h1 class="name">ARYAN BOSS</h1>
+    <span class="flame">🔥</span>
   </div>
 
-  <div class="heading">
-    From confusion to clarity — in weeks, not years.
-  </div>
-
-  <div class="description">
-    Daily levels, live setups, and the full reasoning behind every call.
-    <span class="highlight">
-      No signals. No hype. Just skill.
-    </span>
-  </div>
+  <div class="underline"></div>
 
   <a
-    class="join-btn"
     href="https://t.me/+jbgaakfm59MxNDhl"
+    class="telegram-btn"
+    id="joinTelegram"
     target="_blank"
     rel="noopener noreferrer"
-    id="joinTelegram"
   >
-    ➤ &nbsp; Join the community &nbsp; →
+    <span class="plane">➤</span>
+    <span>Join Telegram</span>
   </a>
-
-  <div class="status">
-    Status: Ready · Opens in Telegram
-  </div>
-
-  <div class="stats">
-
-    <div class="stat">
-      <strong>2,400+</strong>
-      <span>MEMBERS</span>
-    </div>
-
-    <div class="stat">
-      <strong>35+</strong>
-      <span>SETUPS / WK</span>
-    </div>
-
-    <div class="stat">
-      <strong>4.9</strong>
-      <span>RATING</span>
-    </div>
-
-  </div>
-
-  <footer>
-
-    <div>
-      <a href="#">Terms</a> ·
-      <a href="#">Privacy</a> ·
-      <a href="mailto:contact@example.com">Contact</a>
-    </div>
-
-    <div class="disclaimer">
-      Educational content only. Not financial advice.
-      Trading involves risk of loss.
-    </div>
-
-    <div class="copyright">
-      © 2026 ARYAN BOSS
-    </div>
-
-  </footer>
 
 </main>
 
-<!-- TELEGRAM BUTTON TRACKING -->
+<footer class="footer">
+  LANDING PAGE BY: <strong>XEON</strong>
+</footer>
+
+<!-- META PIXEL BUTTON TRACKING -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
 
-  const btn = document.getElementById("joinTelegram");
+  const button = document.getElementById("joinTelegram");
 
-  if (!btn) return;
+  if (!button) return;
 
   let eventSent = false;
 
-  btn.addEventListener("click", function (e) {
+  button.addEventListener("click", function(event) {
 
     if (eventSent) {
-      e.preventDefault();
+      event.preventDefault();
       return;
     }
 
     eventSent = true;
+    event.preventDefault();
 
-    e.preventDefault();
-
-    const telegramURL = btn.href;
+    const telegramLink = button.href;
 
     if (typeof fbq === "function") {
 
-      // Standard Meta Lead event
       fbq("track", "Lead");
 
-      // Standard Meta Subscribe event
       fbq("track", "Subscribe");
 
-      // Custom Telegram button click event
       fbq("trackCustom", "JoinTelegramClick");
 
     }
 
-    // Allow time for Pixel events before opening Telegram
-    setTimeout(function () {
-      window.location.href = telegramURL;
-    }, 1000);
+    setTimeout(function() {
+      window.location.href = telegramLink;
+    }, 800);
 
   });
 
