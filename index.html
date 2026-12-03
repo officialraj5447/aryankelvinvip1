@@ -320,7 +320,7 @@ body {
     <div class="middle-ring">
       <div class="inner-ring">
         <img
-          src="aryan-profile.jpg"
+          src="https://raw.githubusercontent.com/officialraj5447/aryankelvinvip1/main/IMG_20261202_232858.jpg"
           alt="Aryan Boss Profile"
           class="profile-img"
         >
@@ -370,29 +370,31 @@ document.addEventListener("DOMContentLoaded", function() {
 
   button.addEventListener("click", function(event) {
 
-    if (eventSent) {
-      event.preventDefault();
-      return;
-    }
+    event.preventDefault();
+
+    if (eventSent) return;
 
     eventSent = true;
-    event.preventDefault();
 
     const telegramLink = button.href;
 
+    // Open Telegram from the user's click
+    const telegramWindow = window.open(
+      telegramLink,
+      "_blank"
+    );
+
+    // Track Meta events
     if (typeof fbq === "function") {
-
       fbq("track", "Lead");
-
       fbq("track", "Subscribe");
-
       fbq("trackCustom", "JoinTelegramClick");
-
     }
 
-    setTimeout(function() {
+    // Fallback if the browser blocks the new tab
+    if (!telegramWindow) {
       window.location.href = telegramLink;
-    }, 800);
+    }
 
   });
 
