@@ -73,7 +73,6 @@ body {
   font-weight: 800;
 }
 
-/* LOGO */
 .brand-logo {
   width: 45px;
   height: 45px;
@@ -390,13 +389,13 @@ footer a {
   </div>
 
   <div class="profile-wrap">
-  <img
-    class="profile"
-    src="IMG_20261202_232858.jpg"
-    alt="VIPIN SINGH Profile"
-  >
-  <span class="check">✓</span>
-</div>
+    <img
+      class="profile"
+      src="IMG_20261202_232858.jpg"
+      alt="VIPIN SINGH Profile"
+    >
+    <span class="check">✓</span>
+  </div>
 
   <div class="tagline">
     MARKET LEARNING. COMMUNITY FIRST.
@@ -449,27 +448,21 @@ footer a {
 
 </main>
 
-
-<
 <!-- TELEGRAM CLICK TRACKING: LEAD + SUBSCRIBE -->
 <script>
 (function () {
 
   function trackTelegramClick(event) {
-
     if (typeof fbq === 'function') {
       fbq('track', 'Lead');
       fbq('track', 'Subscribe');
       fbq('trackCustom', 'JoinTelegramClick');
     }
-
   }
 
   document.querySelectorAll('.top-telegram, #joinTelegram')
     .forEach(function (link) {
-
       link.addEventListener('click', trackTelegramClick);
-
     });
 
 })();
