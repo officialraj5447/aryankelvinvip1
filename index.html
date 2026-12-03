@@ -24,7 +24,10 @@ s.parentNode.insertBefore(t,s)}
 (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
 fbq('init','1469450068713094');
+
+/* EVENT 1: PAGE VIEW */
 fbq('track','PageView');
+
 </script>
 
 <noscript>
@@ -448,22 +451,34 @@ footer a {
 
 </main>
 
-<!-- TELEGRAM CLICK TRACKING: LEAD + SUBSCRIBE -->
+<!-- TELEGRAM CLICK TRACKING -->
 <script>
 (function () {
 
-  function trackTelegramClick(event) {
-    if (typeof fbq === 'function') {
-      fbq('track', 'Lead');
-      fbq('track', 'Subscribe');
-      fbq('trackCustom', 'JoinTelegramClick');
-    }
-  }
+  /* ONE CENTRAL CLICK LISTENER */
+  document.addEventListener('click', function(event) {
 
-  document.querySelectorAll('.top-telegram, #joinTelegram')
-    .forEach(function (link) {
-      link.addEventListener('click', trackTelegramClick);
-    });
+    var link = event.target.closest('.top-telegram, #joinTelegram');
+
+    if (!link) {
+      return;
+    }
+
+    /* EVENT 2: LEAD */
+    /* EVENT 3: SUBSCRIBE */
+    /* EVENT 4: JOIN TELEGRAM CLICK */
+
+    if (typeof window.fbq === 'function') {
+
+      fbq('track', 'Lead');
+
+      fbq('track', 'Subscribe');
+
+      fbq('trackCustom', 'JoinTelegramClick');
+
+    }
+
+  }, false);
 
 })();
 </script>
