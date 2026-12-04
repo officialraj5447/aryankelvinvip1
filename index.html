@@ -8,7 +8,7 @@
 <title>ARYAN BOSS | Official Telegram</title>
 <meta name="description" content="Join ARYAN BOSS Official Telegram Community">
 
-<!-- META PIXEL: EXISTING PIXEL ID -->
+<!-- META PIXEL -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,6 +27,8 @@ s.parentNode.insertBefore(t,s)
 'https://connect.facebook.net/en_US/fbevents.js');
 
 fbq('init', '1469450068713094');
+
+/* ONLY PAGE VIEW */
 fbq('track', 'PageView');
 </script>
 
@@ -67,7 +69,6 @@ body {
   box-shadow: 0 25px 55px rgba(35, 30, 60, 0.10);
 }
 
-/* PROFILE IMAGE RINGS */
 .profile-area {
   width: 330px;
   height: 330px;
@@ -147,7 +148,6 @@ body {
   box-shadow: 0 5px 15px #8050e855;
 }
 
-/* NAME */
 .name-row {
   display: flex;
   align-items: center;
@@ -184,7 +184,6 @@ body {
   margin: 25px auto 32px;
 }
 
-/* TELEGRAM BUTTON */
 .telegram-btn {
   width: 100%;
   min-height: 128px;
@@ -358,7 +357,7 @@ body {
   LANDING PAGE BY: <strong>XEON</strong>
 </footer>
 
-<!-- META PIXEL BUTTON TRACKING -->
+<!-- ONLY SUBSCRIBE EVENT ON BUTTON CLICK -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -366,34 +365,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
   if (!button) return;
 
-  let eventSent = false;
+  button.addEventListener("click", function() {
 
-  button.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    if (eventSent) return;
-
-    eventSent = true;
-
-    const telegramLink = button.href;
-
-    // Open Telegram from the user's click
-    const telegramWindow = window.open(
-      telegramLink,
-      "_blank"
-    );
-
-    // Track Meta events
     if (typeof fbq === "function") {
-      fbq("track", "Lead");
       fbq("track", "Subscribe");
-      fbq("trackCustom", "JoinTelegramClick");
-    }
-
-    // Fallback if the browser blocks the new tab
-    if (!telegramWindow) {
-      window.location.href = telegramLink;
     }
 
   });
